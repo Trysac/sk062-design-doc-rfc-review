@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add the `rfcreview` CLI (`check`, `template`, `rules`) that reviews Markdown design docs against rules SK062-R01 to SK062-R07, with JSON and Markdown output, plus the Lite skill and PRO pack.
 - Initial project structure from the factory utility template.

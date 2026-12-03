@@ -1,48 +1,66 @@
 # design-doc-rfc-review
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk062-design-doc-rfc-review/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk062-design-doc-rfc-review/actions/workflows/ci.yml)
-
-Review a design doc or RFC in Markdown: alternatives, risks, migration and rollback plan, success criteria, open questions and ownership. Reports gaps with section references. File-only
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Deterministic CLI and agent skill that reviews a design doc or RFC written in Markdown: alternatives,
+risks, migration and rollback plan, success criteria, open questions and ownership. It reports gaps with
+line references. File-only: no network, no environment reads, the analysed text is never executed.
 
 ## Install
 
-Maven coordinates `io.github.trysac:design-doc-rfc-review`. Until it is published to Maven Central, build
-it from a release tag through JitPack (`https://jitpack.io`), then
-declare in `build.gradle.kts`:
+Requires JDK 21.
 
-```kotlin
-dependencies {
-    implementation("io.github.trysac:design-doc-rfc-review:0.1.0")
-}
+```sh
+java scripts/Gradle.java build
 ```
 
-Requires Java 21 or newer. No dependencies outside the Kotlin standard library.
+The CLI entry point is the class `io.github.trysac.design_doc_rfc_review.MainKt` (put the build output and
+the Kotlin standard library on the classpath). Below, `rfcreview` stands for that command.
+
+The free Lite skill needs no build: `skill/design-doc-rfc-review/scripts/sections.sh design.md`.
 
 ## Usage
 
-```kotlin
-import io.github.trysac.design_doc_rfc_review.Text
-
-// normalize trims surrounding whitespace and lower-cases the text.
-val name = Text.normalize("  Hello World ") // "hello world"
-
-// Blank input is rejected explicitly instead of returning an empty string.
-Text.normalize("   ") // throws BlankInputException ("input is blank")
+```sh
+rfcreview check <file.md> [--format json|md]
+rfcreview template
+rfcreview rules
 ```
 
-## Documentation
+Example:
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```sh
+printf '# Cache\n\n## Problem\nReads are slow.\n' > design.md
+rfcreview check design.md --format md
+```
+
+```
+# Design doc review: design.md
+
+Verdict: not-ready
+
+## Sections
+
+- line 1: Cache (other)
+- line 3: Problem (problem)
+
+## Findings
+
+- SK062-R02 line 1: No alternatives section; at least 2 alternatives are required
+- SK062-R04 line 1: No risks section
+- SK062-R05 line 1: No migration plan section
+- SK062-R05 line 1: No rollback plan
+- SK062-R06 line 1: No success criteria section
+```
+
+See `docs/usage.md` for the flags and `docs/rules.md` for every rule.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | No findings |
+| 1 | One or more findings |
+| 2 | Usage error, unreadable file or empty document |
 
 ## License
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+MIT.
