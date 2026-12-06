@@ -1,6 +1,8 @@
 ---
 name: design-doc-rfc-review
 description: "Review a design doc or RFC in Markdown: alternatives, risks, migration and rollback plan, success criteria, open questions and ownership. Reports gaps with section references. File-only. Use when reviewing a design doc or RFC before it is approved."
+metadata:
+  version: "1.0.0"
 ---
 
 # design-doc-rfc-review (Lite)
@@ -9,6 +11,14 @@ description: "Review a design doc or RFC in Markdown: alternatives, risks, migra
 
 Use when asked to review a design doc or RFC (`design.md`, `rfc-*.md`, `docs/rfcs/`), to say what is missing, or whether
 alternatives, migration and rollback are covered. Use it only on the user's own documents.
+
+## When NOT to use
+
+- Reviewing code that implements the design: use the stack review skill, such as spring-boot3-review or go-service-patterns.
+- Turning product requirements into testable stories: use prd-acceptance-criteria-verifiable.
+- Infrastructure architecture against cloud pillars: use well-architected-iac-review.
+- Docs not in Markdown: the section check reads Markdown headings.
+- Making the decision: the review lists gaps; approval stays with the owners.
 
 ## Agent flow
 
