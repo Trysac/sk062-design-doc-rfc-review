@@ -17,6 +17,10 @@ the Kotlin standard library on the classpath). Below, `rfcreview` stands for tha
 
 The free Lite skill needs no build: `skill/design-doc-rfc-review/scripts/sections.sh design.md`.
 
+## Use it in an agent
+
+To use it in an agent, copy the folder `skill/design-doc-rfc-review/` to where it looks for skills (Claude Code: `~/.claude/skills/`), start a new session and ask for the task ("Review this design doc.") or call `/design-doc-rfc-review`.
+
 ## Usage
 
 ```sh
